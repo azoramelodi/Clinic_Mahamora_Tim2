@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class ClinicMahamoraApplication {
 
 	public static void main(String[] args) {
+
 		SpringApplication.run(ClinicMahamoraApplication.class, args);
 	}
 
