@@ -22,16 +22,25 @@ public class ServiceController {
         this.serviceService = serviceService;
     }
 
+    // Menampilkan semua service
     @GetMapping("/services")
     public List<ServiceEntity> getAllServices() {
         return serviceService.getAllServices();
     }
 
+    // Menampilkan detail service berdasarkan ID
+    @GetMapping("/services/{id}")
+    public ServiceEntity getServiceById(@PathVariable Long id) {
+        return serviceService.getServiceById(id);
+    }
+
+    // Menambahkan service baru
     @PostMapping("/services")
     public ServiceEntity createService(@RequestBody ServiceEntity serviceEntity) {
         return serviceService.createService(serviceEntity);
     }
 
+    // Mengupdate service
     @PutMapping("/services/{id}")
     public ServiceEntity updateService(
             @PathVariable Long id,
@@ -40,6 +49,7 @@ public class ServiceController {
         return serviceService.updateService(id, serviceEntity);
     }
 
+    // Menghapus service
     @DeleteMapping("/services/{id}")
     public String deleteService(@PathVariable Long id) {
 

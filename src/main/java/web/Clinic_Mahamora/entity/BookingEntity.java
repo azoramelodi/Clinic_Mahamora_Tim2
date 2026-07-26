@@ -1,37 +1,46 @@
 package web.Clinic_Mahamora.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
+@Table(name = "booking_entity")
 public class BookingEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String customerName;
+    private String name;
 
-    private String serviceName;
+    private String email;
 
-    private String bookingDate;
+    private String phone;
 
-    private String bookingTime;
+    private String treatment;
+
+    private String date;
+
+    private String doctor;
+
+    @Column(columnDefinition = "TEXT")
+    private String message;
 
     private String status;
 
     public BookingEntity() {
     }
 
-    public BookingEntity(Long id, String customerName, String serviceName,
-                         String bookingDate, String bookingTime, String status) {
+    public BookingEntity(Long id, String name, String email, String phone,
+                         String treatment, String date, String doctor,
+                         String message, String status) {
         this.id = id;
-        this.customerName = customerName;
-        this.serviceName = serviceName;
-        this.bookingDate = bookingDate;
-        this.bookingTime = bookingTime;
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.treatment = treatment;
+        this.date = date;
+        this.doctor = doctor;
+        this.message = message;
         this.status = status;
     }
 
@@ -39,20 +48,32 @@ public class BookingEntity {
         return id;
     }
 
-    public String getCustomerName() {
-        return customerName;
+    public String getName() {
+        return name;
     }
 
-    public String getServiceName() {
-        return serviceName;
+    public String getEmail() {
+        return email;
     }
 
-    public String getBookingDate() {
-        return bookingDate;
+    public String getPhone() {
+        return phone;
     }
 
-    public String getBookingTime() {
-        return bookingTime;
+    public String getTreatment() {
+        return treatment;
+    }
+
+    public String getDate() {
+        return date;
+    }
+
+    public String getDoctor() {
+        return doctor;
+    }
+
+    public String getMessage() {
+        return message;
     }
 
     public String getStatus() {
@@ -63,20 +84,32 @@ public class BookingEntity {
         this.id = id;
     }
 
-    public void setCustomerName(String customerName) {
-        this.customerName = customerName;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public void setServiceName(String serviceName) {
-        this.serviceName = serviceName;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public void setBookingDate(String bookingDate) {
-        this.bookingDate = bookingDate;
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
-    public void setBookingTime(String bookingTime) {
-        this.bookingTime = bookingTime;
+    public void setTreatment(String treatment) {
+        this.treatment = treatment;
+    }
+
+    public void setDate(String date) {
+        this.date = date;
+    }
+
+    public void setDoctor(String doctor) {
+        this.doctor = doctor;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
     }
 
     public void setStatus(String status) {

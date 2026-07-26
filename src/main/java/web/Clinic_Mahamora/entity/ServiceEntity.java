@@ -30,4 +30,19 @@ public class ServiceEntity {
     private String description;
 
     private String image;
+
+    private String benefit1;
+
+    private String benefit2;
+
+    private String benefit3;
+
+    private String benefit4;
+
+    private String downtime;
+
+    private String intervalTime;
+
+    private String skinType;
+
 }

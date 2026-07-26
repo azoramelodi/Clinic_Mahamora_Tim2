@@ -42,6 +42,7 @@ public class ProductService {
         existingProduct.setStock(product.getStock());
         existingProduct.setDescription(product.getDescription());
         existingProduct.setImage(product.getImage());
+        existingProduct.setUsage(product.getUsage());
 
         return productRepository.save(existingProduct);
     }

@@ -22,16 +22,20 @@ public class ProductEntity {
 
     private String image;
 
+    private String usage;
+
     public ProductEntity() {
     }
 
-    public ProductEntity(Long id, String productName, Integer price, Integer stock, String description, String image) {
+    public ProductEntity(Long id, String productName, Integer price, Integer stock,
+                         String description, String image, String usage) {
         this.id = id;
         this.productName = productName;
         this.price = price;
         this.stock = stock;
         this.description = description;
         this.image = image;
+        this.usage = usage;
     }
 
     public Long getId() {
@@ -80,5 +84,13 @@ public class ProductEntity {
 
     public void setImage(String image) {
         this.image = image;
+    }
+
+    public String getUsage() {
+        return usage;
+    }
+
+    public void setUsage(String usage) {
+        this.usage = usage;
     }
 }

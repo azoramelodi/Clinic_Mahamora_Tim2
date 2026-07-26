@@ -28,6 +28,10 @@ public class BookingService {
 
     // Menambahkan booking
     public BookingEntity createBooking(BookingEntity booking) {
+
+        // Status default saat booking dibuat
+        booking.setStatus("Menunggu Konfirmasi");
+
         return bookingRepository.save(booking);
     }
 
@@ -37,10 +41,13 @@ public class BookingService {
         BookingEntity existingBooking = bookingRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Booking tidak ditemukan"));
 
-        existingBooking.setCustomerName(booking.getCustomerName());
-        existingBooking.setServiceName(booking.getServiceName());
-        existingBooking.setBookingDate(booking.getBookingDate());
-        existingBooking.setBookingTime(booking.getBookingTime());
+        existingBooking.setName(booking.getName());
+        existingBooking.setEmail(booking.getEmail());
+        existingBooking.setPhone(booking.getPhone());
+        existingBooking.setTreatment(booking.getTreatment());
+        existingBooking.setDate(booking.getDate());
+        existingBooking.setDoctor(booking.getDoctor());
+        existingBooking.setMessage(booking.getMessage());
         existingBooking.setStatus(booking.getStatus());
 
         return bookingRepository.save(existingBooking);
